@@ -1,0 +1,110 @@
+
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Petição</title>
+
+</head>
+<body>
+	<th:block th:fragment="conteudo">
+		<main role="main">
+		<h3 class="font-weight-light">Cadastro de Petição</h3>
+		<p th:text="${peticao.idPeticao == null} ? 'Ao salvar, uma nova petição será criada.' : (${param.somenteLeitura} ? 'As informações não podem ser alteradas neste modo.' :  'Ao salvar, as informações da petição atual serão atualizadas.')"></p>
+		<form th:action="@{/sindico/peticoes/cadastro}" th:object="${peticao}" th:method="${peticao.idPeticao == null} ? post : put" novalidate>
+			<fieldset th:disabled="${param.somenteLeitura}" class="mb-3">
+				<input type="hidden" th:field="*{idPeticao}" />
+				<div class="card">
+					<ul class="list-group list-group-flush">
+						<li class="list-group-item">
+							<p class="text-primary">
+								<i class="fas fa-file-alt"></i> Informações da Petição
+							</p>
+							<div class="form-row">
+								<div class="form-group col-md-8">
+									<label>Título</label>
+									<input autofocus class="form-control" type="text" th:errorclass="is-invalid" th:field="*{titulo}" placeholder="Título da petição" />
+									<div class="invalid-feedback" th:errors="*{titulo}"></div>
+								</div>
+								<div class="form-group col-md-4">
+									<label>Data de Abertura</label>
+									<input class="form-control" type="date" th:errorclass="is-invalid" th:field="*{dataAbertura}" />
+									<div class="invalid-feedback" th:errors="*{dataAbertura}"></div>
+								</div>
+							</div>
+							<div class="form-row">
+								<div class="form-group col-md-6">
+									<label>Tipo</label>
+									<select class="form-control" th:errorclass="is-invalid" th:field="*{tipo}">
+										<option value="">Selecione</option>
+										<option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.nome}"></option>
+									</select>
+									<div class="invalid-feedback" th:errors="*{tipo}"></div>
+								</div>
+								<div class="form-group col-md-6">
+									<label>Status</label>
+									<select class="form-control" th:errorclass="is-invalid" th:field="*{status}">
+										<option value="">Selecione</option>
+										<option th:each="st : ${status}" th:value="${st}" th:text="${st.nome}"></option>
+									</select>
+									<div class="invalid-feedback" th:errors="*{status}"></div>
+								</div>
+							</div>
+							<div class="form-group">
+								<label>Descrição</label>
+								<textarea class="form-control" rows="5" th:errorclass="is-invalid" th:field="*{descricao}" placeholder="Descreva a petição detalhadamente"></textarea>
+								<div class="invalid-feedback" th:errors="*{descricao}"></div>
+							</div>
+						</li>
+						<li class="list-group-item">
+							<p class="text-primary">
+								<i class="fas fa-user"></i> Solicitante
+							</p>
+							<div class="form-row">
+								<div class="form-group col-md-6">
+									<label>Pessoa</label>
+									<select class="form-control" th:errorclass="is-invalid" th:field="*{pessoa}">
+										<option value="">Selecione</option>
+										<option th:each="pessoa : ${pessoas}" th:value="${pessoa.idPessoa}" th:text="${pessoa.nome}"></option>
+									</select>
+									<div class="invalid-feedback" th:errors="*{pessoa}"></div>
+								</div>
+								<div class="form-group col-md-6">
+									<label>Moradia</label>
+									<select class="form-control" th:errorclass="is-invalid" th:field="*{moradia}">
+										<option value="">Selecione (opcional)</option>
+										<option th:each="moradia : ${moradias}" th:value="${moradia.idMoradia}" th:text="${moradia}"></option>
+									</select>
+									<div class="invalid-feedback" th:errors="*{moradia}"></div>
+								</div>
+							</div>
+						</li>
+						<li class="list-group-item">
+							<p class="text-primary">
+								<i class="fas fa-reply"></i> Resposta
+							</p>
+							<div class="form-row">
+								<div class="form-group col-md-12">
+									<label>Data de Fechamento</label>
+									<input class="form-control" type="date" th:errorclass="is-invalid" th:field="*{dataFechamento}" />
+									<div class="invalid-feedback" th:errors="*{dataFechamento}"></div>
+									<small class="form-text text-muted">Deixe em branco se a petição ainda não foi fechada</small>
+								</div>
+							</div>
+							<div class="form-group">
+								<label>Resposta</label>
+								<textarea class="form-control" rows="5" th:errorclass="is-invalid" th:field="*{resposta}" placeholder="Resposta ou parecer sobre a petição"></textarea>
+								<div class="invalid-feedback" th:errors="*{resposta}"></div>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</fieldset>
+			<button th:unless="${param.somenteLeitura}" type="submit" class="btn btn-primary">Salvar</button>
+			<a class="btn btn-secondary" th:href="@{/sindico/peticoes}" role="button" th:text="${param.somenteLeitura}?'Voltar':_">Cancelar</a>
+		</form>
+		</main>
+	</th:block>
+	<th:block th:fragment="jsAdicional"></th:block>
+</body>
+</html>

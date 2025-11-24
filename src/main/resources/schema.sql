@@ -5,7 +5,7 @@ DROP TABLE IF EXISTS
 	contasbancarias,contas,cobrancas,
 	orcamentos,subcategorias,categorias,periodos,
     pessoasjuridicas,pessoasfisicas,pessoa_moradia,pessoas,
-    moradias,blocos,
+    peticoes,moradias,blocos,
     autorizacoes,persistent_logins,usuarios,
     condominios;
 
@@ -221,6 +221,33 @@ CREATE TABLE pessoa_moradia (
   FOREIGN KEY(idMoradia)
     REFERENCES moradias(idMoradia)
       ON DELETE CASCADE
+      ON UPDATE CASCADE
+);
+
+CREATE TABLE peticoes (
+  idPeticao BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  titulo VARCHAR(100) NOT NULL,
+  descricao TEXT NOT NULL,
+  tipo VARCHAR(2) NOT NULL,
+  status VARCHAR(2) NOT NULL,
+  dataAbertura DATE NOT NULL,
+  dataFechamento DATE NULL,
+  resposta TEXT NULL,
+  idPessoa BIGINT UNSIGNED NOT NULL,
+  idMoradia BIGINT UNSIGNED NULL,
+  idUsuario BIGINT UNSIGNED NULL,
+  PRIMARY KEY(idPeticao),
+  FOREIGN KEY(idPessoa)
+    REFERENCES pessoas(idPessoa)
+      ON DELETE CASCADE
+      ON UPDATE CASCADE,
+  FOREIGN KEY(idMoradia)
+    REFERENCES moradias(idMoradia)
+      ON DELETE SET NULL
+      ON UPDATE CASCADE,
+  FOREIGN KEY(idUsuario)
+    REFERENCES usuarios(id)
+      ON DELETE SET NULL
       ON UPDATE CASCADE
 );
 
